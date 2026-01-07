@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8" content="width=device-width", initial-scale="3.0">
+	<title>My Spotifyy</title>
+	<link rel="stylesheet" href="spo_style.css">
+</head>
+<body>
+	<div class="heading">
+		<img class="heading-icon" src="images/pic2.jpg">
+		<div class="heading-title">
+		<i style="font-size: 14px">nà ná na na</i><br>
+			Your Playlist <br>
+			<p style="font-size: 14px">cherrxy</p>
+		</div>
+		<br>
+	</div>
+
+<div id="player">
+  <audio id="audio" controls></audio>
+
+  <div id="lyrics-container">
+    <!-- lyric sẽ hiển thị ở đây -->
+  </div>
+</div>
+<script>
+let audio = document.getElementById('audio');
+let lyrics = [];
+let linesDivs = [];
+
+function loadLyrics(title) {
+    const lyricsContainer = document.getElementById('lyrics-container');
+    
+    // 1. Xóa nội dung cũ và reset mảng
+    lyricsContainer.innerHTML = ''; 
+    lyrics = [];
+    linesDivs = []; 
+
+    fetch(`lyric/${title}.lrc`)
+        .then(res => {
+            if (!res.ok) throw new Error("Không tìm thấy file lyric");
+            return res.text();
+        })
+        .then(text => {
+            const lines = text.split(/\r?\n/);
+            const fragment = document.createDocumentFragment(); // Tối ưu hiệu năng render
+
+            lines.forEach(line => {
+                // Regex cải tiến để bắt chính xác định dạng [mm:ss.xx]
+                const match = line.match(/\[(\d+):(\d+\.\d+)\](.*)/);
+                if (match) {
+                    const min = parseInt(match[1]);
+                    const sec = parseFloat(match[2]);
+                    const time = min * 60 + sec;
+                    const txt = match[3].trim() || "..."; // Tránh dòng trống
+
+                    lyrics.push({ time, text: txt });
+
+                    const div = document.createElement('div');
+                    div.className = 'lyric-line';
+                    div.textContent = txt;
+                    fragment.appendChild(div);
+                }
+            });
+
+            lyricsContainer.appendChild(fragment);
+            // Cập nhật lại danh sách các thẻ div sau khi đã add vào DOM
+            linesDivs = lyricsContainer.querySelectorAll('.lyric-line');
+        })
+        .catch(err => {
+            lyricsContainer.textContent = 'Lời bài hát đang được cập nhật...';
+            console.error(err);
+        });
+}
+
+function playAudio(title) {
+    audio.src = `audio/${title}.mp3`;
+    audio.play().catch(e => console.log("User chưa tương tác với trang: ", e));
+    loadLyrics(title);
+}
+
+audio.addEventListener('timeupdate', () => {
+    if (linesDivs.length === 0) return;
+
+    const currentTime = audio.currentTime;
+    
+    // Tìm dòng lyric phù hợp nhất với thời gian hiện tại
+    for (let i = lyrics.length - 1; i >= 0; i--) {
+        if (currentTime >= lyrics[i].time) {
+            // Chỉ update nếu dòng đó chưa được active (tránh lag do render liên tục)
+            if (!linesDivs[i].classList.contains('active')) {
+                // Xóa active cũ
+                linesDivs.forEach(l => l.classList.remove('active'));
+                
+                // Active dòng mới
+                linesDivs[i].classList.add('active');
+                
+                // Cuộn mượt mà
+                linesDivs[i].scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+            }
+            break; 
+        }
+    }
+});
+</script>
+
+	<div class="songgrid">
+		<div class="song" onclick="playAudio('Special Attention')">
+			<p style="font-style: bold;" class="songid">
+				1
+			</p>
+			
+			<img class="songimg" src="https://i.scdn.co/image/ab67616d0000b273372c38f3296fc43dc5e86bef">
+	
+			<div class="songinfo">
+				<p class="songname">Special Attention</p>
+				<p class="artist">Teenear</p>
+				<p class="songtime">4:19</p>
+			
+			</div>
+		</div>
+
+		<div class="song" onclick="playAudio('boyfriend')">
+			<p style="font-style: bold;" class="songid">
+				2
+			</p>
+			
+			<img class="songimg" src="https://i.pinimg.com/736x/c1/0c/41/c10c41a17ad0df8b264c248932b298db.jpg">
+	
+			<div class="songinfo">
+				<p class="songname">boyfriend</p>
+				<p class="artist">Ariana Grande, Social House</p>
+				<p class="songtime">3:06</p>
+			
+			</div>
+		</div> 
+
+		<div class="song" onclick="playAudio('NVMD')">
+			<p style="font-style: bold;" class="songid">
+				3
+			</p>
+			
+			<img class="songimg" src="https://i.pinimg.com/1200x/23/1b/d0/231bd06244fabe01add03dd19faaa47e.jpg">
+	
+			<div class="songinfo">
+				<p class="songname">NVMD</p>
+				<p class="artist">Denise Julia</p>
+				<p class="songtime">2:58</p>
+			
+			</div>
+		</div>
+
+		<div class="song" onclick="playAudio('Nobodys Business')">
+			<p style="font-style: bold;" class="songid">
+				4
+			</p>
+
+			<img class="songimg" src="https://i.pinimg.com/1200x/18/69/3f/18693f91a23fb97f2eca790ea7a841cc.jpg">
+	
+			<div class="songinfo">
+				<p class="songname">Nobody's Business</p>
+				<p class="artist">Rihanna</p>
+				<p class="songtime">3:36</p>
+			
+			</div>
+		</div>
+
+		<div class="song" onclick="playAudio('Love Me Like You')">
+			<p style="font-style: bold;" class="songid">
+				5
+			</p>
+			
+			<img class="songimg" src="https://i.pinimg.com/1200x/18/5d/30/185d30f7bd163eef3c4cf76cbb7376e4.jpg">
+	
+			<div class="songinfo">
+				<p class="songname">Love Me Like You</p>
+				<p class="artist">Little Mix</p>
+				<p class="songtime">3:23</p>
+			
+			</div>
+		</div>
+
+		<div class="song" onclick="playAudio('Never Be The Same')">
+			<p style="font-style: bold;" class="songid">
+				6
+			</p>
+			<img class="songimg" src="https://i.pinimg.com/736x/b1/00/bc/b100bcef3dc678d1dbfe36a3fb041a28.jpg">
+	
+			<div class="songinfo">
+				<p class="songname">Never Be The Same</p>
+				<p class="artist">Camila Cabello</p>
+				<p class="songtime">3:50</p>
+			
+			</div>
+		</div>
+	</div>
+
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+@keyframes rainbow {
+    0% { color: rgb(255, 0, 174); }
+    25% { color: rgb(255, 0, 255); }
+    50% { color: rgb(203, 33, 255); }
+    75% { color: rgb(136, 25, 255); }
+    100% { color: rgb(0, 42, 255); }
+}
+
+body {
+    font-family: 'Manrope',sans-serif;
+    background-image: url("images/pic1.jpg");
+    color:white;
+    background-size: cover;      
+    background-position: center; 
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    padding: 10px;
+}
+.heading{
+    display: flex;
+    align-items: center;
+    justify-content: left;
+    gap: 1.8vw;
+    padding-bottom: 20px;
+}
+.heading-icon{
+    width: 170px;
+    height: 170px;
+    border-radius: 30%;
+}
+.heading-title{
+    font-size:50px; 
+    font-weight: 800;
+    margin: 0;
+}
+.songgrid{
+    display: grid;
+    grid-template-columns: 300px 300px;
+    grid-template-rows: max-content; 
+}
+.song{
+    display: flex;
+    font-weight: bold;
+    align-items: center;
+    cursor: pointer;
+    font-size: 12px;
+}
+.song:hover{
+    background-color: rgba(255, 255, 255, 0.308);
+    box-shadow: 0 0 10px white;
+    border-radius: 5%;
+}
+
+.songinfo{
+    flex-grow: 1;
+    p {
+        line-height: 1.0;
+    }
+}
+.songname{
+    padding-bottom: 10px;
+    font-size: 120%;
+    text-shadow: 2px 1px 5px rgba(0,0,0,0.5);
+}
+.songid{
+    padding-left: 10px;
+}
+.songimg{
+    width: 90px;
+    height: 90px;
+    border-radius: 20%;
+    margin: 15px;
+}
+#player {
+    position: fixed;         
+    top: 450px;               
+    right: 0px;  
+    display: flex;            /* xếp ngang */
+    gap: 20px;                /* khoảng cách giữa audio và lyric */
+    align-items: flex-start;  /* căn trên cùng */
+    margin: 20px;
+}
+
+/* Audio bên trái */
+audio {
+    width: 300px;             /* độ rộng audio */
+}
+/* Lyric container bên phải */
+#lyrics-container {
+    position: fixed;          /* cố định so với viewport */
+    top: 50px;                /* cách top 50px */
+    right: 20px;              /* cách mép phải 20px */
+    width: 500px;
+    height: 400px;
+    background: rgba(0,0,0,0.8);
+    &::-webkit-scrollbar{
+        display: none;
+    }
+    color: white;
+    padding: 10px;
+    border-radius: 17px;
+    overflow-y: auto;         /* scroll nếu lyric dài */
+    border: 1px solid #272aff;
+    box-sizing: border-box;
+    scrollbar-width: 2px;
+}
+#lyrics-container::-webkit-scrollbar {
+    display: none; 
+    border-radius: 17px;
+}
+
+#lyrics-container:hover {
+    scrollbar-width: thin;
+}
+
+#lyrics-container:hover::-webkit-scrollbar {
+    display: block;
+    width: 6px; 
+}
+/* Dòng lyric */
+.lyric-line {
+    padding: 20px;
+}
+
+/* Highlight dòng hiện tại */
+.lyric-line.active {
+    color: #ff39d1;
+    font-weight: bold;
+}
+form {
+    background-color:rgb(255, 77, 148);
+}
+label {
+    font-weight: bold;
+    color: rgba(255, 35, 156, 0.87);
+}
